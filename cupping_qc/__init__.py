@@ -1,5 +1,27 @@
 """杯测异味回放与批次比例区间检查工具。"""
 from .records import CONFIRMED_DEFECTS, TESTSET_SIZE, CupRecord, CuppingLog, generate_test_set
+from .sealed import (
+    DEFAULT_GATE,
+    INVENTORY_BUDGET_SECONDS,
+    INVENTORY_RECORDS,
+    INVENTORY_WORKERS,
+    REQUIRED_CONSECUTIVE_NEGATIVES,
+    SEALED_COVERAGE_BATCHES,
+    SEALED_COVERAGE_MAX,
+    SEALED_COVERAGE_MIN,
+    Decision,
+    Outcome,
+    RateEstimate,
+    ReleaseGate,
+    SampleRecord,
+    SealedCanLedger,
+    aggregate_sealed_inventory,
+    generate_sampling_records,
+    inventory_summary,
+    rate_interval,
+    simulate_sealed_coverage,
+    trace_cups_to_cans,
+)
 from .stats import BatchStat, batch_stat, wilson_interval
 from .validation import (
     COVERAGE_BATCHES,
@@ -31,4 +53,26 @@ __all__ = [
     "SHUFFLE_ROUNDS",
     "SHUFFLE_WORKERS",
     "PERF_BUDGET_SECONDS",
+    # 封罐复检 / 放行台
+    "Outcome",
+    "Decision",
+    "SampleRecord",
+    "RateEstimate",
+    "ReleaseGate",
+    "SealedCanLedger",
+    "DEFAULT_GATE",
+    "rate_interval",
+    "trace_cups_to_cans",
+    "inventory_summary",
+    "aggregate_sealed_inventory",
+    "generate_sampling_records",
+    "simulate_sealed_coverage",
+    "REQUIRED_CONSECUTIVE_NEGATIVES",
+    "SEALED_COVERAGE_BATCHES",
+    "SEALED_COVERAGE_MIN",
+    "SEALED_COVERAGE_MAX",
+    "INVENTORY_RECORDS",
+    "INVENTORY_WORKERS",
+    "INVENTORY_BUDGET_SECONDS",
 ]
+
